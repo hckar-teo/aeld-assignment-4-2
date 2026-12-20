@@ -12,6 +12,14 @@ git submodule update
 set -e 
 cd `dirname $0`
 
+# Buildroot 2024.02 host tools expect C17 or older, not GCC 15's default C23.
+HOST_C_STANDARD=$(gcc -dM -E -x c /dev/null 2>/dev/null | awk '$2 == "__STDC_VERSION__" { print $3 }')
+HOST_C_STANDARD=${HOST_C_STANDARD%L}
+if [ -n "$HOST_C_STANDARD" ] && [ "$HOST_C_STANDARD" -gt 201710 ]; then
+	HOST_CFLAGS="${HOST_CFLAGS:--O2} -std=gnu17"
+	export HOST_CFLAGS
+fi
+
 if [ ! -e buildroot/.config ]
 then
 	echo "MISSING BUILDROOT CONFIGURATION FILE"

@@ -4,7 +4,7 @@
 #Author: Siddhant Jajoo.
 
 
-qemu-system-aarch64 \
+buildroot/output/host/bin/qemu-system-aarch64 \
     -M virt  \
     -cpu cortex-a53 -nographic -smp 1 \
     -kernel buildroot/output/images/Image \

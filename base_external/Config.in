@@ -1,0 +1,3 @@
+# Section <<16.1. Config.in file>>. Connects the external tree’s package options to Buildroot’s menuconfig.
+# In other words this makes our package visible in the menuconfig.
+source "$BR2_EXTERNAL_project_base_PATH/package/aesd-assignments/Config.in"

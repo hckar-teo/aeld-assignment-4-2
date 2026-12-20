@@ -1,0 +1,4 @@
+# Search for the text <<The `external.desc` file>> in the doc. This tells buildroot using 'project_base' 
+# to form the variable used by the other files
+name: project_base
+desc: AELD assignment Buildroot external tree
